@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAccount, useChainId, useSwitchChain } from "wagmi";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { base } from "viem/chains";
@@ -10,7 +10,7 @@ import { notification } from "~~/utils/scaffold-eth";
 
 const MAX_NOTE_LENGTH = 140;
 
-const Home = () => {
+const GuestbookApp = () => {
   const { address, isConnected } = useAccount();
   const chainId = useChainId();
   const { switchChain } = useSwitchChain();
@@ -72,9 +72,7 @@ const Home = () => {
           <h1 className="font-mono text-4xl md:text-5xl font-bold mb-6">guestbook</h1>
           <div className="card bg-base-200 border border-base-300 shadow-xl">
             <div className="card-body items-center py-8">
-              <div className="font-mono text-xs uppercase tracking-widest text-base-content/60">
-                entries
-              </div>
+              <div className="font-mono text-xs uppercase tracking-widest text-base-content/60">entries</div>
               <div className="font-mono text-6xl md:text-7xl font-bold tabular-nums">
                 {entries !== undefined ? entries.toString() : "—"}
               </div>
@@ -104,11 +102,7 @@ const Home = () => {
 
             <div className="card-actions justify-end mt-2">
               {!isConnected ? (
-                <button
-                  type="button"
-                  className="btn btn-primary w-full"
-                  onClick={() => openConnectModal?.()}
-                >
+                <button type="button" className="btn btn-primary w-full" onClick={() => openConnectModal?.()}>
                   Connect Wallet
                 </button>
               ) : onWrongNetwork ? (
@@ -143,9 +137,7 @@ const Home = () => {
         {isConnected && lastNote && typeof lastNote === "string" && lastNote.length > 0 && (
           <div className="card bg-base-200 border border-base-300 shadow-xl mt-6 mb-10">
             <div className="card-body">
-              <div className="font-mono text-xs uppercase tracking-widest text-base-content/60">
-                your last note
-              </div>
+              <div className="font-mono text-xs uppercase tracking-widest text-base-content/60">your last note</div>
               <p className="font-mono text-base break-words whitespace-pre-wrap">{lastNote}</p>
             </div>
           </div>
@@ -153,6 +145,26 @@ const Home = () => {
       </div>
     </div>
   );
+};
+
+const Home = () => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) {
+    return (
+      <div className="flex items-center flex-col grow pt-10 bg-base-100 text-base-content">
+        <div className="px-5 w-full max-w-2xl text-center">
+          <p className="font-mono text-sm uppercase tracking-widest text-base-content/60 mb-2">
+            // onchain visitor log
+          </p>
+          <h1 className="font-mono text-4xl md:text-5xl font-bold mb-6">guestbook</h1>
+        </div>
+      </div>
+    );
+  }
+
+  return <GuestbookApp />;
 };
 
 export default Home;
