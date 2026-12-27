@@ -1,6 +1,6 @@
 # Guestbook — Base dApp starter
 
-**Live URL:** https://bafybeieo42eyuuebhnn6zph5tbk6ttvankzoqf5yp27ymirpfyhu4oswo4.ipfs.community.bgipfs.com/
+**Live URL:** https://bafybeif3t6gqujshwn4tnlykwdymjcjkzp6qzngks4attst7qzsolwsms4.ipfs.community.bgipfs.com/
 
 A minimal Scaffold-ETH 2 monorepo with a `Guestbook` contract (leave a short note, the entry counter goes up) and a Next.js frontend.
 

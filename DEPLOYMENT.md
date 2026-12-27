@@ -1,7 +1,7 @@
 # Deployment
 
-**Live URL:** https://bafybeieo42eyuuebhnn6zph5tbk6ttvankzoqf5yp27ymirpfyhu4oswo4.ipfs.community.bgipfs.com/
-**CID:** bafybeieo42eyuuebhnn6zph5tbk6ttvankzoqf5yp27ymirpfyhu4oswo4
+**Live URL:** https://bafybeif3t6gqujshwn4tnlykwdymjcjkzp6qzngks4attst7qzsolwsms4.ipfs.community.bgipfs.com/
+**CID:** bafybeif3t6gqujshwn4tnlykwdymjcjkzp6qzngks4attst7qzsolwsms4
 **Deployed:** 2026-12-27
 
 Static export uploaded to BGIPFS. The CID is content-addressed: every byte of
