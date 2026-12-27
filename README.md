@@ -1,8 +1,22 @@
-# Guestbook — Base dApp starter
+# Guestbook
 
-**Live URL:** https://bafybeif3t6gqujshwn4tnlykwdymjcjkzp6qzngks4attst7qzsolwsms4.ipfs.community.bgipfs.com/
+An onchain guestbook on Base — leave a short note, sign it with your wallet, the entry counter goes up.
 
-A minimal Scaffold-ETH 2 monorepo with a `Guestbook` contract (leave a short note, the entry counter goes up) and a Next.js frontend.
+**Live:** https://bafybeif3t6gqujshwn4tnlykwdymjcjkzp6qzngks4attst7qzsolwsms4.ipfs.community.bgipfs.com/
+
+## Contracts (Base mainnet)
+
+| Contract | Address |
+|----------|---------|
+| Guestbook | [`0x63a335a093b2d48a560ccb31f3a6cc385f5be650`](https://base.blockscout.com/address/0x63A335a093B2d48a560ccB31F3A6cC385f5bE650) |
+
+Verified: [Sourcify](https://sourcify.dev/#/lookup/0x63A335a093B2d48a560ccB31F3A6cC385f5bE650)
+
+## Interface
+
+- `sign(string note)` — leave a note (max 140 chars); increments the global counter
+- `entries` — total number of entries
+- `lastNote(address)` — most recent note from a given address
 
 - Foundry project: `packages/foundry` (`contracts/Guestbook.sol`, tests in `test/Guestbook.t.sol`)
 - Frontend: `packages/nextjs`
